@@ -90,23 +90,24 @@ All PC-facing ports use `switchport mode access` explicitly rather than relying 
 
 ### VLAN Table
 
-![VLAN Verification](screenshots/VLAN_VERIFICATION.png)
+
+<img width="672" height="211" alt="VLAN VERIFICATION" src="https://github.com/user-attachments/assets/b591db52-f039-4b76-9e03-1adcfd6c3991" />
 
 ### Routing Table
 
-![Routing Table](screenshots/SHOW_SUBNETS_VIA_SUB_INT.png)
+<img width="672" height="211" alt="SHOW SUBNETS VIA SUB INT" src="https://github.com/user-attachments/assets/46355fb7-42f0-49dc-9172-49d7ac5fdd49" />
 
 All three subnets appear as directly connected routes via their respective subinterfaces. No static or dynamic routing required — router-on-a-stick handles inter-VLAN forwarding natively.
 
 ### Cross-VLAN Routing Proof
 
-![Cross-VLAN Ping](screenshots/ROUTING_ACROSS_SUBNETS.png)
+<img width="672" height="505" alt="ROUTING ACROSS SUBNETS" src="https://github.com/user-attachments/assets/0908d341-ffe0-45b9-822a-fda8499696fd" />
 
 PC4 (GUEST, 10.10.40.10) pings PC1 (CLINICAL, 10.10.10.10). TTL=127 confirms the packet was routed through R1 (Windows default TTL 128, decremented by 1 hop).
 
 ### Full Topology
 
-![Topology](screenshots/TOPOLOGY_OVERVIEW.png)
+<img width="965" height="764" alt="TOPOLGY OVERVIEW" src="https://github.com/user-attachments/assets/e0e76cbe-d479-47a7-ad84-40220d7e2891" />
 
 ---
 
