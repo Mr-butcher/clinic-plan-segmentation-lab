@@ -1,0 +1,56 @@
+CLINIC VLAN SEGMENTATION — TOPOLOGY
+=====================================
+
+                    ┌─────────────────────┐
+                    │   R1  (Cisco 2911)  │
+                    │                     │
+                    │  G0/1 (trunk)       │
+                    │  ├── G0/1.10  VLAN 10  10.10.10.1/24
+                    │  ├── G0/1.30  VLAN 30  10.10.30.1/24
+                    │  ├── G0/1.40  VLAN 40  10.10.40.1/24
+                    │  └── G0/1.99  VLAN 99  (native, no IP)
+                    └──────────┬──────────┘
+                               │
+                         TRUNK LINK
+                    802.1Q tags: 10, 30, 40
+                    Native VLAN: 99
+                    DTP: disabled
+                               │
+                    ┌──────────┴──────────┐
+                    │   SW1 (Cisco 2960)  │
+                    │                     │
+                    │  G0/1 → R1 (trunk)  │
+                    └──┬────┬────┬────┬───┘
+                       │    │    │    │
+                      F0/1 F0/2 F0/3 F0/4
+                      V10  V10  V30  V40
+                       │    │    │    │
+                    ┌──┴─┐ ┌┴──┐ ┌┴──┐ ┌┴──┐
+                    │PC1 │ │PC2│ │PC3│ │PC4│
+                    │    │ │   │ │   │ │   │
+                    └────┘ └───┘ └───┘ └───┘
+                  CLINICAL CLINICAL ADMIN  GUEST
+                  .10.10   .10.11  .30.10 .40.10
+
+
+IP ADDRESSING
+=============
+
+VLAN  Name      Subnet          Gateway       Hosts
+----  --------  --------------  ------------  -------------------
+10    CLINICAL  10.10.10.0/24   10.10.10.1    PC1 .10, PC2 .11
+30    ADMIN     10.10.30.0/24   10.10.30.1    PC3 .10
+40    GUEST     10.10.40.0/24   10.10.40.1    PC4 .10
+99    NATIVE    (no subnet)     (no IP)       Untagged frames only
+999   DEAD      (no subnet)     (no IP)       All unused ports
+
+
+VLAN DESIGN NOTES
+=================
+
+- VLAN 1 carries no ports and no traffic (neutralized)
+- VLAN 99 is the native VLAN — matches on both SW1 trunk and R1 G0/1.99
+- VLAN 999 is a dead VLAN — all unused ports assigned here and shutdown
+- DTP disabled on trunk with 'switchport nonegotiate'
+- Explicit allowed VLAN list on trunk — no implicit VLAN 1 traversal
+- Native VLAN subinterface on R1 has no IP — untagged traffic cannot be routed

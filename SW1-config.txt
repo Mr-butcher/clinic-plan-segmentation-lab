@@ -1,0 +1,141 @@
+! ============================================================
+! SW1 — Cisco 2960
+! Role: Access/Distribution Switch
+! Trunk Port: GigabitEthernet0/1 → R1
+! ============================================================
+
+version 15.0
+hostname SW1
+
+spanning-tree mode pvst
+spanning-tree extend system-id
+
+! ── Active Access Ports ──────────────────────────────────────
+
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 30
+
+interface FastEthernet0/4
+ switchport mode access
+ switchport access vlan 40
+
+! ── Unused Ports → DEAD VLAN 999 + Shutdown ─────────────────
+
+interface FastEthernet0/5
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/6
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/7
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/8
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/9
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/10
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/11
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/12
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/13
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/14
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/15
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/16
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/17
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/18
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/19
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/20
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/21
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/22
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/23
+ switchport access vlan 999
+ shutdown
+
+interface FastEthernet0/24
+ switchport access vlan 999
+ shutdown
+
+! ── Trunk to Router (Router-on-a-Stick) ─────────────────────
+! Native VLAN set to 99 (not VLAN 1)
+! DTP disabled via nonegotiate
+! Explicit allowed VLAN list — no implicit VLAN 1 traffic
+
+interface GigabitEthernet0/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,30,40,99
+ switchport mode trunk
+ switchport nonegotiate
+
+! ── Unused Gig Port → DEAD VLAN ─────────────────────────────
+
+interface GigabitEthernet0/2
+ switchport access vlan 999
+
+! ── Management VLAN disabled ────────────────────────────────
+
+interface Vlan1
+ no ip address
+ shutdown
+
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+
+end
